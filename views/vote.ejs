@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vote</title>
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+    rel="stylesheet">
+  <style>
+    body {
+      background-color: #121212;
+      color: #f1f1f1;
+    }
+    .card {
+      background-color: #1e1e1e;
+      color: #f1f1f1;
+      border: none;
+      margin-bottom: 1rem;
+    }
+    .btn-primary {
+      background-color: #0d6efd;
+      border-color: #0d6efd;
+    }
+    .btn-primary:hover {
+      background-color: #0b5ed7;
+      border-color: #0a58ca;
+    }
+    .alert {
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <h2 class="mb-4 text-center">Vote for Your Candidate</h2>
+
+    <!-- Success/Error message -->
+    <% if (typeof message !== 'undefined') { %>
+      <div class="alert alert-info"><%= message %></div>
+    <% } %>
+
+    <% if (candidates && candidates.length > 0) { %>
+      <div class="row">
+        <% candidates.forEach(candidate => { %>
+          <div class="col-md-4">
+            <div class="card p-3 shadow">
+              <h5 class="card-title"><%= candidate.name %></h5>
+              <p class="card-text">Party: <%= candidate.party %></p>
+              <p class="card-text">Votes: <%= candidate.votesCount || 0 %></p>
+
+              <form action="/vote/<%= candidate._id %>" method="POST">
+                <button type="submit" class="btn btn-primary w-100">Vote</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p>No candidates available at the moment.</p>
+    <% } %>
+  </div>
+
+  <script 
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+  </script>
+</body>
+</html>
